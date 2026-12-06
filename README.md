@@ -1,4 +1,11 @@
-# artifact-spec
+# artifact-spec — ARCHIVED (2026-12-06)
+
+> This skill was merged into [The Artifact Method](https://github.com/jjjardev/the-artifact-method)
+> as its built-in Stages 0/1. **TAM v0.5.0 is the canonical, unified skill,
+> authored by smolfiddle.** This repo is archived: no further development is
+> planned, but it remains installable and usable for existing users. Amendment
+> D74 in `spec/decisions.md` records the merge and the supersession of NG-2 and
+> NG-3. New projects should install `the-artifact-method` only.
 
 A SKILL.md agent skill that turns a seed idea into a decision-complete, frozen specification through rounds of forced-choice questions, with a visible completeness meter, an append-only decision log, and an AI-revised, human-reviewed loop. It stops at the frozen spec. It never writes implementation code.
 

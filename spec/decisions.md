@@ -4,8 +4,8 @@ Project: artifact-spec (a SKILL.md agent skill that produces spec.md)
 Author: jjjardev
 Started: 2026-10-27
 Skill version: 0.1.3
-Revision: 3
-Status: FROZEN (Round 3 fixpoint; post-freeze corrections D66-D73)
+Revision: 4
+Status: FROZEN (Round 3 fixpoint; post-freeze corrections D66-D73; amendment D74)
 Completeness history: R1 63% → R2 90% → R3 97% (fixpoint)
 
 Format: `D<nn> [STATUS] decision — source: Q<n>, round <r>`
@@ -104,4 +104,8 @@ Statuses: DECIDED (Oracle chose), DELEGATED (Oracle accepted the expert default 
 - D72 [DECIDED] NG-4's marketplace-listing ban covers paid/public listing copy; `.claude-plugin` manifests and plugin-install instructions are distribution metadata, not listing materials. — clarifies D50; source: Oracle, post-freeze correction
 - D73 [DECIDED] A skipped question becomes OPEN, is re-asked once in the next batch, then remains OPEN if skipped again; an identified concern area with no question MUST be logged as not applicable with a reason or remain unresolved. — clarifies D23, D25, D40; source: Oracle, post-freeze correction
 
-Status: FROZEN. Spec revision 3. Zero OPEN items. Post-freeze corrections D66-D73 applied.
+## Post-freeze amendment (2026-12-06)
+
+- D74 [DECIDED] Merge this skill into `the-artifact-method` as its Stages 0/1, shipped in one unified skill authored by smolfiddle; this repo is archived but remains installable and usable. Supersedes NG-2 (D18: no bundling with or depending on another skill) and NG-3 (D14, D15, D57: no external provenance, presented as original work by jjjardev) for the merged artifact. Historical entries D14/D15/D57 stay verbatim as evidence; the unified skill's active content is authored by smolfiddle. — source: Oracle instruction, 2026-12-06
+
+Status: FROZEN. Spec revision 4. Zero OPEN items. Post-freeze corrections D66-D73 and amendment D74 applied.

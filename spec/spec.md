@@ -4,12 +4,12 @@
 |---|---|
 | Artifact | `artifact-spec`, an Agent Skill (SKILL.md folder) |
 | Date | 2026-10-28 |
-| Status | FROZEN (revision 3) |
-| Decisions | 73 (D1 to D73), 0 OPEN |
+| Status | FROZEN (revision 4) |
+| Decisions | 74 (D1 to D74), 0 OPEN |
 | Completeness at draft | 97% |
-| Freeze record | OQ-1 and OQ-2 waived/resolved by D64 and D65; post-freeze corrections D66 to D73 |
-| Skill version | 0.1.3 |
-| Author | jjjardev |
+| Freeze record | OQ-1 and OQ-2 waived/resolved by D64 and D65; post-freeze corrections D66 to D73; amendment D74 (2026-12-06) |
+| Skill version | 0.1.3 (protocol); merged into `the-artifact-method` v0.5.0 |
+| Author | jjjardev (historical); unified skill authored by smolfiddle (D74) |
 
 ## 0. How to Read This Spec (D56, D43, D54)
 
@@ -31,8 +31,8 @@ This spec is written for its primary consumer: the AI agent (the **Builder**) th
 
 ### 1.2 Non-Goals
 - NG-1. The skill MUST NOT generate, scaffold, or deploy implementation code. It stops at the frozen spec. (D2)
-- NG-2. The skill MUST NOT bundle with, or depend on, any other skill. (D18)
-- NG-3. The skill MUST NOT cite any external methodology as provenance; it is presented as original work by jjjardev. (D14, D15)
+- NG-2. The skill MUST NOT bundle with, or depend on, any other skill. (D18) — SUPERSEDED by D74: the protocol now ships inside `the-artifact-method` v0.5.0 as its Stages 0/1.
+- NG-3. The skill MUST NOT cite any external methodology as provenance; it is presented as original work by jjjardev. (D14, D15) — SUPERSEDED by D74: the unified skill cites TAM as provenance and is authored by smolfiddle; the historical decision log is preserved verbatim.
 - NG-4. v1 MUST NOT include paid or public marketplace listing copy; `.claude-plugin` manifests and plugin-install instructions are distribution metadata, not listing materials. The v1 goal is a functioning skill only. (D50, D72)
 - NG-5. The skill MUST NOT invent decisions: drafting-time contradictions and gaps become OPEN markers, never silent resolutions. (D40)
 
@@ -154,15 +154,21 @@ artifact-spec/                  # installable skill folder
 
 The release archive built by `scripts/package.sh` adds `README.md`, `LICENSE` (MIT, D47), `CHANGELOG.md` (semver history, D49), and `artifact-spec-chat.prompt.md` at the archive root. D71 drops D59's `assets/` requirement for v1.
 
+Amendment D74 (2026-12-06): this folder is now also bundled inside
+`the-artifact-method` v0.5.0 as its Stages 0/1 — `SKILL.md` holds the protocol,
+`references/` holds these three files, and `assets/stage-0-1-chat.prompt.md`
+holds the no-install edition. This repo is archived but remains installable;
+the unified skill is authored by smolfiddle.
+
 6.2. SKILL.md MUST stay under 500 lines; target approximately 300 (per Agent Skills authoring guideline; performance target PT-2). Heavy content lives in `references/`, which load only when the corresponding step needs them (D20 rationale).
 
 6.3. The skill MUST be fully self-contained: no runtime network fetches, no external file dependencies (D16). It MUST be pure markdown so it installs on Claude Code, Cursor, Copilot, Codex, and other standard-supporting agents (D20).
 
-6.4. Frontmatter MUST include: `name: artifact-spec`, a description stating what the skill does and when to use it including explicit trigger phrases ("interview me for a spec", "spec this idea") (D27), `license: MIT` (D47), `compatibility` for standard-supporting agents (D20), and `metadata` with `author: jjjardev` (D57) and `version` (D49).
+6.4. Frontmatter MUST include: `name: artifact-spec`, a description stating what the skill does and when to use it including explicit trigger phrases ("interview me for a spec", "spec this idea") (D27), `license: MIT` (D47), `compatibility` for standard-supporting agents (D20), and `metadata` with `author: jjjardev` (D57; superseded by D74 for the merged TAM skill, authored by smolfiddle) and `version` (D49).
 
 ## 7. Locked Decisions Log
 
-Full entries live in `./spec/decisions.md`. Index: D1 name `artifact-spec` · D2 scope stops before build · D3 software-first + adaptation rule · D4 gap-analyze mode · D5 adaptive 15-30 batches, short final round allowed · D6 fixpoint termination, 6-round cap · D7 halt-and-resolve · D8 DELEGATED logging · D9 conditional rationale · D10 three output files · D11 fixed spec structure · D12 traceability · D13 write to ./spec/ · D14 original-work provenance · D15 jjjardev host · D16 self-contained · D17 free GitHub + $9 Agensi (listing deferred by D50) · D18 no bundling · D19 incremental persistence · D20 pure markdown cross-agent · D21 self-hosted case study · D22 name kept · D23 structured meter · D24 meter placement · D25 draft-now exit · D26 go-deeper adversarial mode · D27 trigger phrases · D28 resume · D29 collision prompt · D30 conversational input only · D31 forced choice + notes · D32 ten concern groups · D33 blast-radius ordering · D34 INFERRED logging · D35 90-question cap · D36 spec header · D37 RFC 2119 · D38 testable acceptance criteria · D39 self-audit · D40 drafting OPENs · D41 sloppy affirmations · D42 absorb new requirements · D43 Builder-first readership, AI revises · D44 distill large docs · D45 inherited constraints · D46 full frontmatter · D47 MIT · D48 two test runs · D49 semver · D50 listing deferred; plugin manifests allowed · D51 review loop in v1 · D52 inline easy-type notes · D53 note handling · D54 DRAFT/REVIEW/FROZEN + revision counter · D55 freeze gate · D56 reader's guide · D57 author jjjardev · D58 fixed meter weights · D59 repo-ready folder deliverable, assets dropped · D60 spec-first build order · D61 NOTE: line syntax · D62 WAIVED (branding) · D63 RESOLVED (meter weights) · D64 freeze waiver · D65 meter weights fixed · D66 pure preference exception · D67 no taste delegation · D68 ambiguous affirmations ask · D69 INHERITED expanded · D70 short final round · D71 assets dropped · D72 plugin manifests allowed · D73 skipped questions and meter reasons.
+Full entries live in `./spec/decisions.md`. Index: D1 name `artifact-spec` · D2 scope stops before build · D3 software-first + adaptation rule · D4 gap-analyze mode · D5 adaptive 15-30 batches, short final round allowed · D6 fixpoint termination, 6-round cap · D7 halt-and-resolve · D8 DELEGATED logging · D9 conditional rationale · D10 three output files · D11 fixed spec structure · D12 traceability · D13 write to ./spec/ · D14 original-work provenance · D15 jjjardev host · D16 self-contained · D17 free GitHub + $9 Agensi (listing deferred by D50) · D18 no bundling · D19 incremental persistence · D20 pure markdown cross-agent · D21 self-hosted case study · D22 name kept · D23 structured meter · D24 meter placement · D25 draft-now exit · D26 go-deeper adversarial mode · D27 trigger phrases · D28 resume · D29 collision prompt · D30 conversational input only · D31 forced choice + notes · D32 ten concern groups · D33 blast-radius ordering · D34 INFERRED logging · D35 90-question cap · D36 spec header · D37 RFC 2119 · D38 testable acceptance criteria · D39 self-audit · D40 drafting OPENs · D41 sloppy affirmations · D42 absorb new requirements · D43 Builder-first readership, AI revises · D44 distill large docs · D45 inherited constraints · D46 full frontmatter · D47 MIT · D48 two test runs · D49 semver · D50 listing deferred; plugin manifests allowed · D51 review loop in v1 · D52 inline easy-type notes · D53 note handling · D54 DRAFT/REVIEW/FROZEN + revision counter · D55 freeze gate · D56 reader's guide · D57 author jjjardev · D58 fixed meter weights · D59 repo-ready folder deliverable, assets dropped · D60 spec-first build order · D61 NOTE: line syntax · D62 WAIVED (branding) · D63 RESOLVED (meter weights) · D64 freeze waiver · D65 meter weights fixed · D66 pure preference exception · D67 no taste delegation · D68 ambiguous affirmations ask · D69 INHERITED expanded · D70 short final round · D71 assets dropped · D72 plugin manifests allowed · D73 skipped questions and meter reasons · D74 merge into `the-artifact-method` v0.5.0 as Stages 0/1, supersede NG-2/NG-3, unified skill authored by smolfiddle, this repo archived but installable.
 
 ## 8. Acceptance Criteria (D38)
 

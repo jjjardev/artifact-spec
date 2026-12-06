@@ -2,6 +2,14 @@
 
 All notable changes to this skill are documented here. Format based on Keep a Changelog; versioning is semantic.
 
+## [Archived] - 2026-12-06
+
+Merged into `the-artifact-method` v0.5.0 as its built-in Stages 0/1; TAM is the
+canonical unified skill, authored by smolfiddle. This repo is archived but
+remains installable and usable. Spec revision 4 records amendment D74, which
+supersedes NG-2 (no bundling) and NG-3 (no external provenance) and notes that
+the historical decision log D1–D73 is preserved verbatim. No protocol changes.
+
 ## [0.1.3] - 2026-11-22
 
 ### Added
